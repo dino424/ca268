@@ -1,0 +1,86 @@
+
+#name: Diana Eze
+#student no: 22418194
+
+#q1
+def q1_sum(l = None):
+    if l is None:
+        l = []
+    i = 0
+    for x in l:
+        i = i + x
+    return i
+
+#q2
+def move_vow(s):
+    vowels = ["a","e","i","o","u"]
+    vow = []
+    con = []
+    for i in s:
+        if i.lower() in vowels:
+            vow.append(i)
+        else:
+            con.append(i)
+    return "".join(vow) + "".join(con)
+
+#q3
+class Memories(object):
+    def __init__(self, name ="", age = 0, salary = 0):
+        self.name = name
+        self.age = age
+        self.salary = salary
+
+    def __str__(self):
+        return (f"{self.name} {self.age} {self.age}")
+
+    def remember(self, data):
+        try:
+            return getattr(self, data)
+        except:
+            return False
+#q4
+class Test(object):
+    def __init__(self, subject_name = "", correct_answers = None, pasing_mark = ""):
+        if correct_answers is None:
+            correct_answers = []
+        self.subject_name = subject_name
+        self.correct_answers = correct_answers
+        self.pasing_mark = pasing_mark
+
+class Student(object):
+    def __init__(self, name = ""):
+        self.name = name
+
+    def take_test(self, subject, ans = None):
+        if ans is None:
+            ans = []
+        check = []
+        i = 0
+        for x in ans:
+            if x in subject.correct_answers:
+                check.append(x)
+                i = i + 1
+        result = (len(check) / len(subject.correct_answers)) * 100
+        if result >= int(subject.pasing_mark[:2]):
+            return ("passed")
+        else:
+            return("failed")
+
+#q5
+def histogram(l = None, s = ""):
+    if l is None:
+        l = []
+    for x in l:
+        print(f"{s * x}")
+
+#q6
+def filter_star(d = None, rate = 0):
+    if d is None:
+        d = {}
+    for x in d.keys():
+        if len(d[x]) == rate:
+            newd = {}
+            newd[x] = d[x]
+            return newd
+    return "No result found!"
+
